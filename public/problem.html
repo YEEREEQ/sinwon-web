@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko" class="solve-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>문제 풀이</title>
+  <link rel="stylesheet" href="./index.css" />
+  <link rel="stylesheet" href="./css/solve.css" />
+</head>
+<body class="solve-page">
+  <header class="header solve-site-header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+      <a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html" id="inquiryNavLink">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+  <header class="solve-toolbar">
+    <div class="solve-toolbar-left">
+      <a href="#" id="backToBook" class="solve-back">← 돌아가기</a>
+      <span id="solveBreadcrumb" class="solve-breadcrumb">문제 풀이</span>
+    </div>
+    <h1 id="problemTitle" class="solve-toolbar-title">문제</h1>
+    <div class="solve-toolbar-meta">
+      <span id="problemLevel" class="solve-badge">Lv.1</span>
+      <span id="problemType" class="solve-badge solve-badge-type">유형</span>
+      <span id="problemNo" class="solve-badge solve-badge-type">#1</span>
+    </div>
+  </header>
+
+  <div class="solve-split" id="solveSplit">
+    <aside class="solve-pane solve-pane-desc" id="solvePaneDesc">
+      <div class="solve-pane-head">
+        <span class="solve-pane-tab">문제 설명</span>
+      </div>
+      <div class="solve-pane-scroll">
+        <p id="problemStatement" class="solve-statement"></p>
+        <div id="workSampleTests" class="work-sample-tests hidden"></div>
+        <div id="problemRefCodeWrap" class="solve-ref-code hidden">
+          <h3 id="problemRefCodeTitle">참고 코드</h3>
+          <pre id="problemCodeBlock" class="problem-code"><code></code></pre>
+        </div>
+      </div>
+    </aside>
+
+    <div
+      id="splitResizer"
+      class="solve-resizer solve-resizer-split"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="문제 설명 패널 크기 조절"
+      tabindex="0"
+    ></div>
+
+    <main id="solveWorkspace" class="solve-pane solve-pane-workspace">
+      <div class="solve-pane-head">
+        <span id="workspaceTabLabel" class="solve-pane-tab">코드</span>
+      </div>
+
+      <form id="workForm" class="solve-work-form hidden">
+        <div class="solve-editor-bar">
+          <span class="solve-lang">Python3</span>
+          <div class="solve-editor-actions">
+            <button type="button" class="solve-btn solve-btn-run" id="workTestBtn">실행</button>
+            <button type="submit" class="solve-btn solve-btn-submit" id="workSubmitBtn">제출</button>
+          </div>
+        </div>
+        <textarea id="workCode" class="solve-code-editor" spellcheck="false" placeholder="# Python 코드를 작성하세요"></textarea>
+        <div
+          id="consoleResizer"
+          class="solve-resizer solve-resizer-console"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="실행 결과 패널 크기 조절"
+          tabindex="0"
+        ></div>
+        <div id="solveConsole" class="solve-console">
+          <div class="solve-console-head">
+            <span>실행 결과</span>
+            <span id="workRunnerHint" class="solve-console-hint">Tab·Shift+Tab·Enter(: 뒤) 들여쓰기</span>
+          </div>
+          <div class="solve-console-body">
+            <div class="solve-console-col">
+              <span class="solve-console-label">입력 (stdin)</span>
+              <textarea id="workTestInput" class="solve-test-input" spellcheck="false" placeholder="예제 입력을 붙여 넣거나 직접 입력"></textarea>
+            </div>
+            <div class="solve-console-col">
+              <span class="solve-console-label">출력</span>
+              <pre id="workTestOutput" class="solve-test-output" aria-live="polite"></pre>
+            </div>
+          </div>
+          <p id="workTestError" class="solve-test-error hidden" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div id="quizWorkspace" class="solve-quiz-body hidden">
+        <form id="mcqForm" class="solve-answer-form hidden">
+          <h2>정답 선택</h2>
+          <div id="mcqChoices" class="solve-mcq-choices mcq-choices"></div>
+          <button type="submit" class="solve-btn solve-btn-quiz">제출</button>
+        </form>
+        <form id="shortForm" class="solve-answer-form hidden">
+          <h2>단답 입력</h2>
+          <label>답안<input type="text" id="shortAnswer" placeholder="답을 입력하세요" autocomplete="off" /></label>
+          <button type="submit" class="solve-btn solve-btn-quiz">제출</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <p id="problemResult" class="solve-status-bar hidden" role="status"></p>
+
+  <script type="module" src="./js/problem.js"></script>
+  <script type="module" src="./js/auth-ui.js"></script>
+</body>
+</html>

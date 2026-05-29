@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>동아리 문제 사이트</title>
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+      <a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+  <main class="main">
+    <section class="hero">
+      <h1>신원고 소프트웨어 동아리 사이트</h1>
+      <p>알고리즘, 프로그래밍, 논리 문제를 풀고 실력을 쌓는 신원고 소프트웨어 동아리 전용 문제 사이트입니다.</p>
+      <div class="hero-buttons">
+        <a href="./problems.html" class="btn primary">문제 풀러가기</a>
+        <a href="./notice.html" class="btn">공지 보기</a>
+      </div>
+    </section>
+    <section class="intro">
+      <h2>동아리 소개</h2>
+      <p>신원고등학교 내 소프트웨어 관련 동아리의 부족함을 해결하기 위해 만들어진 동아리로, 프로그래밍과 소프트웨어 분야에 관심 있는 학생들이 함께 모여 지식을 공유하고 다양한 프로젝트를 기획·제작하며 실질적인 경험을 쌓는 것을 목표로 합니다. 또한 진로와 연계된 활동을 통해 문제 해결 능력, 협업 능력, 창의적 사고력을 기르고, 소프트웨어 분야의 진로 역량을 발전시키는 것을 비전으로 하고 있습니다.</p>
+    </section>
+    <section class="notice-section">
+      <div class="section-title"><h2>최근 공지</h2><a href="./notice.html">전체 보기</a></div>
+      <div class="notice-list" id="recentNoticeList"></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+  <script type="module" src="./js/index.js"></script>  <script type="module" src="./js/auth-ui.js"></script>
+</body>
+</html>

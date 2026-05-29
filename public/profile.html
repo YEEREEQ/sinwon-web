@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>프로필</title>
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+<a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+
+  <main class="main">
+    <section class="profile-page">
+      <h1>프로필</h1>
+      <p id="profileMessage" class="admin-message hidden"></p>
+      <div id="profileUser" class="profile-user-card"></div>
+      <button type="button" class="btn-secondary profile-logout-btn" id="logoutBtn">로그아웃</button>
+      <div class="profile-solved-section">
+        <h2>맞힌 문제 <span id="solvedCount" class="profile-solved-count">0</span></h2>
+        <div id="solvedList" class="profile-solved-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/profile.js"></script>  <script type="module" src="./js/auth-ui.js"></script>
+
+<footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

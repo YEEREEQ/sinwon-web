@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>어드민</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body data-inquiry-off="true">
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+<a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+
+  <main class="main">
+    <section class="admin-page">
+      <h1>어드민 메뉴</h1>
+      <div class="admin-grid">
+        <a href="./admin-notice.html" class="admin-card">
+          <h2>공지 관리</h2>
+          <p>공지 작성 · 수정</p>
+        </a>
+        <a href="./admin-problems.html" class="admin-card">
+          <h2>문제 관리</h2>
+          <p>문제집 · 객관식 · 단답형 · 작업형</p>
+        </a>
+        <a href="./admin-users.html" class="admin-card">
+          <h2>회원 관리</h2>
+          <p>회원 목록 · 권한 변경</p>
+        </a>
+        <a href="./admin-inquiries.html" class="admin-card">
+          <h2>문의 관리</h2>
+          <p>학생 질문 · 답변 등록</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/admin.js"></script>
+  <script type="module" src="./js/auth-ui.js"></script>
+
+<footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

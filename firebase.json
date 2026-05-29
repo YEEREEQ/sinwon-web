@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "predeploy": ["npm run config"],
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/favicon.ico",
+        "destination": "/favicon.svg"
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

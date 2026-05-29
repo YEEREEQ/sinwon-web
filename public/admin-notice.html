@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>공지 관리</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body data-inquiry-off="true">
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+<a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+
+  <main class="main">
+    <section class="admin-page">
+      <div class="admin-page-top">
+        <a href="./admin.html" class="admin-back">← 어드민</a>
+        <h1>공지 관리</h1>
+        <p class="admin-page-desc">사이트 공지사항을 작성하고 수정합니다.</p>
+      </div>
+      <p id="adminMessage" class="admin-message hidden"></p>
+      <form id="noticeForm" class="admin-form">
+        <h2>공지 작성</h2>
+        <div class="admin-form-grid">
+          <label>날짜<input type="date" id="noticeDate" required /></label>
+          <label>작성자<input type="text" id="noticeWriter" placeholder="작성자 이름" required /></label>
+        </div>
+        <label>제목<input type="text" id="noticeTitle" placeholder="공지 제목" required /></label>
+        <label>내용<textarea id="noticeContent" rows="6" placeholder="공지 내용" required></textarea></label>
+        <button type="submit" class="auth-btn">공지 등록</button>
+      </form>
+      <h2 class="admin-section-title">공지 목록</h2>
+      <div class="notice-table notice-admin-table">
+        <div class="notice-header notice-admin-header">
+          <div>번호</div>
+          <div>날짜</div>
+          <div>제목</div>
+          <div>작성자</div>
+          <div>관리</div>
+        </div>
+        <div id="noticeList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/admin-notice.js"></script>
+  <script type="module" src="./js/auth-ui.js"></script>
+
+<footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>문제 관리</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body data-inquiry-off="true">
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+<a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+
+  <main class="main">
+    <section class="admin-page">
+      <div class="admin-page-top">
+        <a href="./admin.html" class="admin-back">← 어드민</a>
+        <h1>문제 관리</h1>
+        <p class="admin-page-desc">문제집과 문제(객관식 · 단답형 · 작업형 Python)를 등록·수정합니다.</p>
+      </div>
+
+      <p id="adminMessage" class="admin-message hidden"></p>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-tab="books">1. 문제집</button>
+        <button type="button" class="admin-tab" data-tab="problems">2. 문제</button>
+      </div>
+
+      <div id="tabBooks" class="admin-tab-panel active">
+        <form id="bookForm" class="admin-form">
+          <h2 id="bookFormTitle">문제집 추가</h2>
+          <div class="admin-form-grid">
+            <label>제목<input type="text" id="bookTitle" placeholder="예: 1학년 기초" required /></label>
+            <label>난이도 표기<input type="text" id="bookLevelLabel" placeholder="예: Lv.1~10" /></label>
+          </div>
+          <div class="admin-form-grid">
+            <label>표시 순서<input type="number" id="bookOrder" min="1" value="1" required /></label>
+            <label>설명 (선택)<input type="text" id="bookDescription" placeholder="문제집 한줄 설명" /></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="auth-btn" id="bookSubmitBtn">문제집 저장</button>
+            <button type="button" class="btn-cancel hidden" id="bookCancelEdit">수정 취소</button>
+          </div>
+        </form>
+        <h2 class="admin-section-title">문제집 목록</h2>
+        <div class="notice-table notice-admin-table book-admin-table">
+          <div class="notice-header book-admin-header">
+            <div>번호</div>
+            <div>제목</div>
+            <div>난이도</div>
+            <div>관리</div>
+          </div>
+          <div id="bookList"></div>
+        </div>
+      </div>
+
+      <div id="tabProblems" class="admin-tab-panel">
+        <form id="problemForm" class="admin-form">
+          <h2 id="problemFormTitle">문제 추가</h2>
+          <div class="admin-form-grid">
+            <label>문제집
+              <select id="problemBookId" required>
+                <option value="">먼저 문제집을 등록하세요</option>
+              </select>
+            </label>
+            <label>유형
+              <select id="problemType" required>
+                <option value="mcq">객관식</option>
+                <option value="short">단답형</option>
+                <option value="work">작업형 (Python)</option>
+              </select>
+            </label>
+          </div>
+          <div class="admin-form-grid">
+            <label>번호 (문제 집)<input type="number" id="problemNo" min="1" max="99" value="1" required /></label>
+            <label>Lv
+              <select id="problemLevel">
+                <option value="1">Lv.1</option>
+                <option value="2">Lv.2</option>
+                <option value="3">Lv.3</option>
+                <option value="4">Lv.4</option>
+                <option value="5">Lv.5</option>
+                <option value="6">Lv.6</option>
+                <option value="7">Lv.7</option>
+                <option value="8">Lv.8</option>
+                <option value="9">Lv.9</option>
+                <option value="10">Lv.10</option>
+              </select>
+            </label>
+          </div>
+          <label>제목<input type="text" id="problemTitle" placeholder="예: [기초] Hello 출력" required /></label>
+          <label>태그<input type="text" id="problemTag" placeholder="예: 출력, 문자열" /></label>
+
+          <div class="problem-form-section problem-form-section-content">
+            <h3 class="form-subtitle">문제 내용</h3>
+            <label>문제·지문<textarea id="problemStatement" rows="4" placeholder="문제 설명, 조건, 예시 입력 등"></textarea></label>
+          </div>
+
+          <div id="codeFields" class="type-fields problem-form-section problem-form-section-code">
+            <h3 class="form-subtitle">코드</h3>
+            <label>문제 코드 (선택)<textarea id="problemCode" rows="10" spellcheck="false" placeholder="예:&#10;print('Hello, World!')&#10;&#10;# 학생 화면에 보여줄 참고 코드"></textarea></label>
+            <p class="form-hint">객관식·단답형에서만 사용합니다. 작업형은 아래 모범·초기 코드를 사용합니다. Enter·Tab·Shift+Tab으로 들여쓰기 가능.</p>
+          </div>
+
+          <div id="mcqFields" class="type-fields">
+            <h3 class="form-subtitle">객관식 설정</h3>
+            <div id="choicesList" class="choices-list"></div>
+            <button type="button" class="btn-secondary" id="addChoiceBtn">보기 추가</button>
+            <label class="correct-choice-label">정답 보기<select id="correctChoiceId"></select></label>
+          </div>
+
+          <div id="shortFields" class="type-fields hidden">
+            <h3 class="form-subtitle">단답형 설정</h3>
+            <label>정답 후보 (줄마다 하나)<textarea id="acceptableAnswers" rows="4" placeholder="Hello&#10;hello"></textarea></label>
+            <p class="form-hint">학생 답안이 후보 중 하나와 일치하면 정답 처리합니다. 앞뒤 trim 후 대소문자 구분.</p>
+          </div>
+
+          <div id="workFields" class="type-fields hidden">
+            <div class="problem-form-section problem-form-section-work">
+              <h3 class="form-subtitle">작업형 · 모범 코드 (Python)</h3>
+              <label>모범 코드<textarea id="solutionCode" rows="12" spellcheck="false" placeholder="a, b = map(int, input().split())&#10;print(a + b)"></textarea></label>
+              <p class="form-hint">채점·예상 출력 생성에 사용합니다. 표준 입력을 읽는 코드로 작성하세요. Enter·Tab·Shift+Tab으로 들여쓰기할 수 있습니다.</p>
+            </div>
+            <label>초기 코드 (선택, 학생 에디터에 표시)<textarea id="starterCode" rows="6" spellcheck="false" placeholder="# 여기에 코드 작성&#10;"></textarea></label>
+            <p class="form-hint">Enter 키로 줄바꿈이 되며, 콜론(:) 뒤 자동 들여쓰기가 적용될 수 있습니다.</p>
+
+            <div class="work-random-panel">
+              <h3 class="form-subtitle">랜덤 테스트케이스</h3>
+              <div class="admin-form-grid work-random-grid">
+                <label>케이스 개수 (5~20)<input type="number" id="randomTcCount" min="5" max="20" value="5" step="1" /></label>
+                <label>입력 패턴
+                  <select id="randomTcPattern">
+                    <option value="ints2">정수·공백 2개 (a b)</option>
+                    <option value="ints1">정수·공백 1개</option>
+                    <option value="ints3">정수·공백 3개</option>
+                    <option value="multiline">여러 줄 · 마지막 줄 1개</option>
+                    <option value="custom">직접 형식 지정</option>
+                    <option value="empty">빈 입력 (1개)</option>
+                  </select>
+                </label>
+                <label>최솟값<input type="number" id="randomTcMin" value="1" /></label>
+                <label>최댓값<input type="number" id="randomTcMax" value="100" /></label>
+              </div>
+              <label id="randomTcCustomWrap" class="hidden">형식 (<code>{a}</code>, <code>{b}</code> 등 사용)<input type="text" id="randomTcCustom" placeholder="{a} {b}" spellcheck="false" /></label>
+              <label id="randomTcLinesWrap" class="hidden">줄 수 (stdin)<input type="number" id="randomTcLineCount" min="1" max="20" value="3" /></label>
+              <div class="work-random-options">
+                <label class="checkbox-inline"><input type="checkbox" id="randomTcSampleFirst" checked />첫 케이스만 예제 공개</label>
+                <label class="checkbox-inline"><input type="checkbox" id="randomTcReplace" />기존 테스트케이스 교체</label>
+                <label class="checkbox-inline"><input type="checkbox" id="randomTcIncludeEmpty" />빈 입력 1건 포함</label>
+              </div>
+              <button type="button" class="btn-secondary" id="generateRandomTcBtn">랜덤 생성 + 출력 생성</button>
+            </div>
+
+            <div class="work-testcases-block">
+              <div class="work-testcases-head">
+                <h3 class="form-subtitle">테스트케이스</h3>
+                <button type="button" class="btn-secondary" id="addTestCaseBtn">테스트케이스 추가</button>
+                <button type="button" class="btn-secondary" id="addEmptyTestCaseBtn">빈 입력 추가</button>
+              </div>
+              <p class="form-hint">테스트케이스는 <strong>최소 5개, 최대 20개</strong>, <strong>입력(stdin) 중복 불가</strong>입니다. <strong>빈 입력은 stdin 없음</strong>으로 처리합니다.</p>
+              <p id="workRunnerStatus" class="work-runner-status hidden"></p>
+              <div id="testCasesList" class="testcases-list"></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="auth-btn" id="problemSubmitBtn">문제 저장</button>
+            <button type="button" class="btn-cancel hidden" id="problemCancelEdit">수정 취소</button>
+          </div>
+        </form>
+
+        <h2 class="admin-section-title">문제 목록</h2>
+        <label class="filter-inline">문제집 필터<select id="problemListBookFilter"><option value="all">전체</option></select></label>
+        <div class="notice-table notice-admin-table problem-admin-table">
+          <div class="notice-header problem-admin-header">
+            <div>번호</div>
+            <div>제목</div>
+            <div>유형</div>
+            <div>관리</div>
+          </div>
+          <div id="problemList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/admin-problems.js"></script>
+  <script type="module" src="./js/auth-ui.js"></script>
+
+<footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

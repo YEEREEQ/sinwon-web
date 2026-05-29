@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>공지사항</title>
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+<a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html" class="nav-active">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+
+  <main class="main">
+    <section class="notice-page">
+      <h1>공지사항</h1>
+      <div class="notice-table">
+        <div class="notice-header">
+          <div>번호</div>
+          <div>날짜</div>
+          <div>제목</div>
+          <div>작성자</div>
+        </div>
+        <div id="noticeList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/notice.js"></script>  <script type="module" src="./js/auth-ui.js"></script>
+
+<footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

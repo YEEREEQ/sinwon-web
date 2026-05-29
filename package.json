@@ -1,0 +1,8 @@
+{
+  "name": "sinwon-web",
+  "private": true,
+  "scripts": {
+    "config": "node scripts/generate-firebase-config.mjs",
+    "predeploy": "npm run config"
+  }
+}

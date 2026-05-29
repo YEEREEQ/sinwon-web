@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>회원 관리</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body data-inquiry-off="true">
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+<a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+
+  <main class="main">
+    <section class="admin-page">
+      <div class="admin-page-top">
+        <a href="./admin.html" class="admin-back">← 어드민</a>
+        <h1>회원 관리</h1>
+        <p class="admin-page-desc">guest ↔ user 권한 변경 및 회원 정보를 확인할 수 있습니다.</p>
+      </div>
+      <p id="adminMessage" class="admin-message hidden"></p>
+      <div class="user-table">
+        <div class="user-header">
+          <div>학번</div>
+          <div>이름</div>
+          <div>권한</div>
+          <div>관리</div>
+        </div>
+        <div id="userList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/admin-users.js"></script>
+  <script type="module" src="./js/auth-ui.js"></script>
+
+<footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

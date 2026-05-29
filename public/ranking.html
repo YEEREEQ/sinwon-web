@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>랭킹</title>
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Sinwon SoftWare Club</div>
+    <nav class="nav">
+<a href="./index.html">홈</a>
+      <a href="./problems.html">문제</a>
+      <a href="./ranking.html" class="nav-active">랭킹</a>
+      <a href="./inquiries.html">문의</a>
+      <a href="./login.html?tab=login" id="loginLink">로그인</a>
+      <a href="./notice.html">공지</a>
+      <a href="./admin.html" id="adminLink" class="hidden">어드민</a>
+    </nav>
+  </header>
+
+
+  <main class="main">
+    <section class="ranking-page">
+      <h1>랭킹</h1>
+      <p class="ranking-page-desc">맞힌 문제 수 기준 순위입니다. (로그인 필요)</p>
+      <p id="rankingMessage" class="admin-message hidden"></p>
+      <div id="rankingMyRank" class="ranking-my-rank hidden"></div>
+      <div class="notice-table ranking-table">
+        <div class="notice-header ranking-header">
+          <div>순위</div>
+          <div>이름</div>
+          <div>학번</div>
+          <div>맞힌 수</div>
+        </div>
+        <div id="rankingList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/ranking.js"></script>  <script type="module" src="./js/auth-ui.js"></script>
+
+<footer class="footer">
+    <p>Copyright 2026 Sinwon SoftWare Club. All rights reserved.</p>
+  </footer>
+</body>
+</html>

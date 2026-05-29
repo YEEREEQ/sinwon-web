@@ -1,0 +1,115 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isLogin() {
+      return request.auth != null;
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isUser() {
+      return isLogin() &&
+        (userData().role == "user" || userData().role == "admin");
+    }
+
+    function isAdmin() {
+      return isLogin() &&
+        userData().role == "admin";
+    }
+
+    match /users/{userId} {
+      allow create: if isLogin()
+        && request.auth.uid == userId
+        && request.resource.data.role == "guest";
+
+      allow read: if isLogin();
+
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+
+      match /progress/{problemId} {
+        allow read: if isLogin();
+        allow create, update: if isLogin() && request.auth.uid == userId;
+        allow delete: if isLogin() && (
+          request.auth.uid == userId || isAdmin()
+        );
+      }
+    }
+
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /problemBooks/{bookId} {
+      allow read: if isLogin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /problems/{problemId} {
+      allow read: if isLogin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /submissions/{submissionId} {
+      allow create: if isUser();
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      function inquiryData() {
+        return resource.data;
+      }
+
+      function isInquiryOwner() {
+        return isLogin() && inquiryData().userId == request.auth.uid;
+      }
+
+      allow read: if isLogin() && (isInquiryOwner() || isAdmin());
+
+      allow create: if isLogin()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "open";
+
+      allow update: if isAdmin() || (
+        isLogin()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "updatedAt"])
+      );
+
+      allow delete: if isAdmin() || isInquiryOwner();
+
+      match /replies/{replyId} {
+        function parentInquiry() {
+          return get(/databases/$(database)/documents/inquiries/$(inquiryId)).data;
+        }
+
+        allow read: if isLogin() && (
+          parentInquiry().userId == request.auth.uid || isAdmin()
+        );
+
+        allow create: if isLogin()
+          && request.resource.data.userId == request.auth.uid
+          && (
+            (isAdmin() && request.resource.data.role == "admin")
+            || (
+              parentInquiry().userId == request.auth.uid
+              && request.resource.data.role == "student"
+            )
+          );
+
+        allow update: if isAdmin();
+
+        allow delete: if isAdmin() || (
+          isLogin() && parentInquiry().userId == request.auth.uid
+        );
+      }
+    }
+  }
+}
